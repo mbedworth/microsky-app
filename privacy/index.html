@@ -12,7 +12,7 @@
     <img src="../icon.png" alt="">
     <div>
       <h1>Privacy Policy</h1>
-      <p class="lede">MicroSky, updated 26 November 2026</p>
+      <p class="lede">MicroSky, updated 1 December 2026</p>
     </div>
   </header>
   <nav><a href="../">Support</a><a href="./">Privacy Policy</a></nav>
@@ -316,7 +316,9 @@
 </li>
 <li>The server keeps the key's ID and public key, how many times it has signed, and the day it last did. It never keeps the time.
 </li>
-<li>When you turn Use MicroSky's Server off, your phone and your watch ask the server to delete these. They ask again until the server answers. The server also deletes any key unused for 60 days.
+<li>When you turn Use MicroSky's Server off, your phone and your watch ask the server to delete these. If that keeps failing, they stop after at least 5 tries spread over at least 3 days. Sometimes your phone or watch replaces its key, or can no longer ask the server to delete it. The server keeps that key until it has gone unused for 60 days, then deletes it. It stores nothing that links an old key to a new one, but someone with a copy of its records might guess that two came from one device.
+</li>
+<li>Your phone and watch also keep a small record about the key, such as when they last tried to use it and how that went. It stays on the device, and some of it can stay there after you delete the app.
 </li>
 <li>The pass never carries the key. It carries a code for the day it was given. The code is the same in each pass one phone gets that day, so they are counted as one. It is counted as a scrambled number kept for a day.
 </li>
