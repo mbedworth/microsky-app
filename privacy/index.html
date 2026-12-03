@@ -12,7 +12,7 @@
     <img src="../icon.png" alt="">
     <div>
       <h1>Privacy Policy</h1>
-      <p class="lede">MicroSky, updated 1 December 2026</p>
+      <p class="lede">MicroSky, updated 2 December 2026</p>
     </div>
   </header>
   <nav><a href="../">Support</a><a href="./">Privacy Policy</a></nav>
@@ -28,7 +28,7 @@
 </li>
 <li>To work, it may keep a few things that do not name you. These are a random ID for your phone, the notification token Apple gives your phone, and counts of how often things are used.
 </li>
-<li>It keeps these only while a setting that needs them is on. It deletes them when you turn the setting off, or when it has not heard from your phone for a long time.
+<li>It keeps these only while a setting that needs them is on. It deletes them when you turn the setting off, or when it has not heard from your phone for a long time. Scrambled counts held only in its memory can last longer. A restart of the server forgets them.
 </li>
 <li>It keeps nothing that points straight to you or your phone. The one exception is when a law, a court or a company MicroSky depends on, such as Apple, requires more. Then it keeps only what is required, and says so here.
 </li>
@@ -41,9 +41,9 @@
 </li>
 <li>A problem report, if you choose to send one. It is kept for 90 days. Nothing in it names you.
 </li>
-<li>A scrambled count of what your connection, or the app's day pass, asks of the server. It is kept for one day. This stops one person from using up what everyone shares. (See "Good to know," below.)
+<li>A scrambled count of what your connection, or one of the app's passes, asks of the server. It is kept for one day. This stops one person from using up what everyone shares. (See "Good to know," below.)
 </li>
-<li>With a subscription, a count of the devices your plan has rain watched for. It is kept while rain is watched. (See "What leaves your phone," below.)
+<li>With a subscription, scrambled counts of the devices your plan is used on, and of the paid day passes given. They are held in memory only. A restart of the server forgets them. (See "What leaves your phone," below.)
 </li></ul>
 <p>The sections below say how each part works today. They can change as the app changes. The promises above change only with a new date at the top of this page.</p>
 <h2>Where you are stays on your phone</h2>
@@ -78,6 +78,8 @@
 </li>
 <li>For current conditions in or near the United States, Canada and Germany, your phone also asks the national weather service itself about the square. It picks among the service's stations using the place's height and your choices. The service is not sent the height.
 </li>
+<li>Where no terrain survey gave a place's height, your phone may use the height its GPS measured there. It uses that height itself. It never sends it to the MicroSky server or to a weather service.
+</li>
 <li>Your phone also asks a national service itself for the square's alerts when the server could not get them.
 </li>
 <li>The server keeps a square's answers. It also keeps the forecasts it sends, with the time zone and language it was asked in. It keeps them until nobody has asked about the square for two hours.
@@ -86,13 +88,15 @@
 </li>
 <li>None of these records say who asked. (What the server counts about your connection is under "Good to know.")
 </li>
-<li>When the server cannot send the merged forecast, your phone asks it for the services' own answers, with the middle of the square and its height. Or your phone asks each weather service itself.
+<li>When the server cannot send the merged forecast, your phone asks it for the services' own answers. Or your phone asks each weather service itself. Either way it sends the middle of the square, with its height where a terrain survey gave one.
 </li>
-<li>When Use MicroSky's Server is off, your phone asks each weather service itself, with the middle of the square and its height. It sends the MicroSky server nothing but a problem report you send and the requests that delete what the server kept.
+<li>When Use MicroSky's Server is off, your phone asks each weather service itself. It sends them the middle of the square, with its height where a terrain survey gave one. It sends the MicroSky server nothing but a problem report you send and the requests that delete what the server kept.
 </li>
 <li>These need Use MicroSky's Server to be on:
 <ul>
 <li>Air quality.
+</li>
+<li>Environment Canada's UV index and cloud wind, which fill what the forecast lacks.
 </li>
 <li>Tropical storms' cones and tracks.
 </li>
@@ -114,15 +118,40 @@
 </li>
 <li>The request carries Apple's signed record of your plan, and a signature from your phone's own key, or your watch's own key when your watch asks. They show that you subscribe. They do not say who you are. When your phone could not sign a read, the next read without a plan says why, once, in one of five fixed words, which names nothing about you.
 </li>
+<li>Where your phone or watch holds a paid day pass for today, the request carries that pass instead. It then carries no record of your plan and no signature. (See "Paid day passes," below.)
+</li>
 <li>The server answers with words and a band: rain falling now, or likely within 15 or 30 minutes, and how hard. It does not send minutes or a time for the rain to start or stop, and the words are shown as sent, never counted down.
 </li>
-<li>The server keeps no record of who asked. It counts how many reads a connection or day pass makes, as it counts everything else (see "Good to know," below). It also notes which squares were asked about, in memory only, for the same 30 minutes, with nothing that says who asked.
+<li>The server keeps no record of who asked. It counts how many reads a connection or pass makes, as it counts everything else (see "Good to know," below). It also notes which squares were asked about, in memory only, for the same 30 minutes, with nothing that says who asked.
 </li>
-<li>Too many devices must not read for one plan. So the server remembers, in memory only, a scrambled ID for the plan and for each device that read for it. It forgets a device 36 hours after its last read. It also remembers that a day pass's plan was checked. It keeps that until the day or the plan ends.
+<li>Too many devices must not read for one plan. So the server remembers, in memory only, a scrambled ID for the plan and for each device that read for it. It stops counting a device 36 hours after its last read. It can remember which plan the device was counted under for about two months, or longer on a quiet server. A restart forgets it. It also remembers that a day pass's plan was checked. It keeps that until the day or the plan ends.
 </li>
 <li>To answer, the server asks the free forecast sources for the square's air temperature. Then it can hold rain back where it may be snow. It also holds the last 16 minutes of NOAA's radar for the area around the place (a square 2° across), in memory only. It holds it by area, not by person. It writes none of it to disk. It lets go of it 30 minutes after anyone last asked about the area, and when the server restarts.
 </li>
 <li>Nothing is sent to Apple, and no Apple weather service is asked.
+</li></ul>
+</li>
+<li><strong>Paid day passes, with a subscription, while Use MicroSky's Server is on.</strong> Widgets cannot sign. So the app asks ahead for passes that let them read MicroSkyCast on days you don't open MicroSky.
+<ul>
+<li>Your iPhone can ask for a pass for each of the next 7 days. Your watch can ask for its own, with its own key. They ask only while something on that device uses MicroSkyCast, at most 2 times a day.
+</li>
+<li>Each ask names the key and has its signature and Apple's signed record of your plan. The server checks them. It keeps nothing of the record.
+</li>
+<li>A paid day pass is good for one day (by the UTC clock) and only for MicroSkyCast. Each carries a random tag made for it alone.
+</li>
+<li>The server keeps no list of the passes, and does not keep which pass went to which device. Nothing in a pass ties one day to another.
+</li>
+<li>A pass cannot be taken back from one person once given. It ends with its day. Once your plan is refunded or ends, your app gets no new ones. Those already given run out within 7 days. The developer can end every pass for everyone at once.
+</li>
+<li>A read with a paid day pass is counted by the pass's tag for the day. The server also counts how many of its reads made new radar for an area. It does not keep which area with that count.
+</li>
+<li>So that one plan is not used on too many devices, the server counts the devices a plan asked from. Up to 24 are allowed. It also counts the passes each key was given, at most 2 for any one day.
+</li>
+<li>These counts are scrambled and held in memory only. They can last longer than the passes. A device's link to a plan can last about two months, or longer on a quiet server. A key's count of passes can last until the key is given more. A restart forgets them all.
+</li>
+<li>On your device, the passes are kept in the Keychain, on that device only. So is the list of any the server would not take. The record of your plan is not saved with them. The app removes the passes when your plan is gone or Use MicroSky's Server is off.
+</li>
+<li>Where the server gives no passes, widgets may not read MicroSkyCast on days you don't open MicroSky.
 </li></ul>
 </li>
 <li><strong>For a place's name and height.</strong> The middle of the place's square is what is sent. Sometimes Apple cannot name My Location. Sometimes Apple cannot give the time zone of My Location, or of a place saved without one. If Use MicroSky's Server is on, the square alone is then sent to the MicroSky server too. The server answers from a time zone map and a town list it holds. It asks no one else. It keeps nothing about who asked.
@@ -214,6 +243,10 @@
 </li>
 <li><strong>If you turn on a setting under While MicroSky Is Closed.</strong>
 <ul>
+<li>The server watches severe weather alerts for at most 3 of your places. It takes the place it is asked to watch rain for first, then your places in the order of your list. Your phone checks the others itself, so their alerts can come later.
+</li>
+<li>The server keeps nothing of a place past those 3 that asked for nothing else. Your phone keeps, in its own settings, which of those places it has told you about.
+</li>
 <li>For each place you asked it to watch, the server keeps:
 <ul>
 <li>The middle of the place's square, with its name and time zone.
@@ -230,7 +263,7 @@
 </li>
 <li>A scrambled fingerprint of what your phone last sent. Then a daily check-in that changed nothing needs no work.
 </li>
-<li>When it last heard from your phone.
+<li>When it last heard from your phone. It also uses this to time reminders (see "Reminders," below).
 </li>
 <li>Which notices it has already sent, so none comes twice.
 </li>
@@ -240,14 +273,26 @@
 </li>
 <li>One word for each rain Live Activity on your Lock Screen. It says what the Live Activity last showed falling. MicroSkyCast speaks of rain only, so the word is rain. The word is the one the server sent, or the one your iPhone says. The Live Activity can then say so when it ends.
 </li>
-<li>With a subscription, the date your plan ends. It reads this from Apple's signed record of your plan. It uses the date to know how long to watch for rain. Nothing else about the purchase is kept.
+<li>With a subscription, the day your paid features end. It is a day, never a time. The server works it out from Apple's signed record of your plan and from the last update your phone signed.
 </li>
-<li>Whether the date your plan ends came from a signed record. It is one yes or no for your phone.
+<li>It is the day your plan ends, or 35 days after that update if that is sooner, and then 3 days more. It uses the day to know how long to watch for rain, and to time reminders.
+</li>
+<li>The day of the last update your phone signed that carried your plan. It is a day, never a time. It is kept only beside the day your paid features end.
+</li>
+<li>Whether your plan is set not to renew. Your iPhone says so beside the record. It can only stop reminders about paid features. The record itself is checked and thrown away.
+</li>
+<li>Whether the day your paid features end came from a signed record. It is one yes or no for your phone.
+</li>
+<li>Whether your phone can show reminders.
+</li>
+<li>Which reminders and quiet wake-ups it sent, and when, for up to 60 days.
 </li>
 <li>If your phone cannot sign for a while and you carry My Location away, the middle of the square where your place was last confirmed, for each place being held. It is kept only while the server keeps watching rain for the place at a different square, within 70 miles (about 113 km) of that square. It is removed the next time your phone signs, or when the device is removed. It is also removed when rain stops being watched for the place, for any reason: you turn it off, it moves out of range, or the daily tidy finds none.
 </li></ul>
 </li>
 <li>The server watches for rain as long as your phone checks in at least every 36 hours. Your phone does that when you open MicroSky or when iOS refreshes it.
+</li>
+<li>When the day your paid features end comes, the server stops watching rain. It deletes the tokens of Rain on the Lock Screen at its next hourly tidy. Your alerts, morning forecast and widget updates go on.
 </li>
 <li>In the contiguous United States, the server reads NOAA's radar picture of the whole country every few minutes. It is the same for everyone. Nothing about you or the place goes with it.
 </li>
@@ -261,11 +306,17 @@
 </li>
 <li>It counts with the plan's ID (or a test install's ID) and each device's ID. Both are scrambled. It counts in memory only.
 </li>
-<li>It forgets each device once rain is no longer watched for it. That happens when you turn rain off, or 36 hours after it last heard from your phone.
+<li>It stops counting each device once rain is no longer watched for it. That happens when you turn rain off, or 36 hours after it last heard from your phone.
+</li>
+<li>Turning rain off also makes it forget which plan your phone was counted under. After 36 hours of silence, it can remember that for about two months, or longer on a quiet server. A restart forgets it.
 </li>
 <li>It keeps these only while a setting is on. When you turn a setting off, it deletes what that setting sent.
 </li>
-<li>It deletes the rest when you turn the last setting off, except what the morning forecast still uses. It also deletes the rest after 30 days without hearing from your phone.
+<li>One thing can stay longer while another setting is on. It is the note of reminders about paid features, for up to 60 days.
+</li>
+<li>It deletes the rest when you turn the last setting off, except what the morning forecast still uses. It also deletes the rest after 60 days without hearing from your phone.
+</li>
+<li>When MicroSky checks in on its own, in the background, that counts as hearing from your phone. So the 60 days start again.
 </li>
 <li>Apart from any phone, the server keeps notes about each square it has checked. A note says whether the US National Weather Service, Environment Canada, Germany's DWD or, through MeteoAlarm, another European service issues alerts there.
 </li>
@@ -278,17 +329,44 @@
 <li>When the server deletes a row, it overwrites the bytes. It also empties its log of writes, at once when your phone is forgotten and within the hour for any other deletion. It copies its disk once a day and keeps the last 3 copies, so for up to 3 days after a deletion the row can still be in a copy. Only MicroSky's developer can reach the copies. They serve only to recover from a failure.
 </li></ul>
 </li>
+<li><strong>Reminders before something pauses.</strong> Remind Me Before Things Pause is on unless you turn it off. It needs Use MicroSky's Server and notifications allowed. It covers your watch too.
+<ul>
+<li>Beside the other things the server keeps for you, your phone tells it that it can show reminders. With a subscription, while rain is asked for, your iPhone also says if your plan is set not to renew.
+</li>
+<li>About alerts, the server may remind you after 30 and 58 days without hearing from your phone. It may remind you once more a day before it deletes them, at 60 days.
+</li>
+<li>About paid features, it may remind your iPhone 30, 36 and 38 days after the last update it signed. Where your plan ends first, it may remind you the day after it ends, and 2 days later.
+</li>
+<li>It reminds about paid features only where it keeps the day they end. It sends none about them once your iPhone says the plan will not renew.
+</li>
+<li>The server sends reminders and wake-ups through Apple, as it sends other notices. A reminder carries only a code for words that are already in the app. It names no place, plan or price. It makes no sound. It can arrive at night. Apple holds it for at most a day.
+</li>
+<li>The reminder before the server deletes things is about alerts. A phone with no alerts watched, such as one with only the morning forecast, gets none before it is deleted.
+</li>
+<li><strong>A quiet wake-up.</strong> About a day before the first reminder would be due, the server may wake MicroSky on your iPhone. It sends nothing you see, only the mark that says it is a wake.
+</li>
+<li>The wake-up can come even when Remind Me Before Things Pause or Keep Widgets Up to Date is off. It goes only to a phone with alerts watched, or with the end of paid features kept.
+</li>
+<li>A watch gets one only if it can show reminders.
+</li>
+<li>It lets MicroSky check in on its own. That starts the 60 days again, so what a phone nobody opens sent can be kept longer.
+</li>
+<li>The server keeps which reminders and wake-ups it sent, and when, for up to 60 days. They go when your phone is deleted. Those about alerts also go when you turn alerts off for every place.
+</li>
+<li>Sometimes your iPhone sets a reminder itself. That happens when it holds paid day passes, a widget shows rain, and the server is not asked to watch rain. Nothing is sent for that.
+</li></ul>
+</li>
 <li><strong>If Keep Widgets Up to Date is on.</strong> It is on unless you turn it off, and it needs Use MicroSky's Server and a widget on your Home Screen, Lock Screen or StandBy.
 <ul>
 <li>The server keeps a random ID for your phone that is not tied to you. It also keeps Apple's push token, so it can reach your phone, and your phone's language and region.
 </li>
 <li>It keeps one mark that says you asked, a scrambled fingerprint of what your phone last sent, and when it last heard from it. It keeps no place.
 </li>
-<li>Every half hour it sends your phone a notification with nothing in it but a mark that says it is a wake. It sends none to a phone it has not heard from in 36 hours. That wakes MicroSky to refresh its weather and widgets. iOS decides whether to wake it.
+<li>Every half hour it sends your phone a notification with nothing in it but a mark that says it is a wake. It sends none to a phone it has not heard from in 36 hours. That wakes MicroSky to refresh its weather and widgets. iOS decides whether to wake it. (The quiet wake-up before a reminder is separate. See "Reminders," above.)
 </li>
 <li>On iOS 26 and later, on some days, your phone also sends a second token, which iOS gives your widgets. At first that is every other day. If it helps, it is most days. It is not tied to you. It holds no place and says nothing of which widgets you have. The server keeps it while it is sent. Every half hour it may send it a notification with nothing in it, which asks iOS to redraw your widgets. iOS decides whether to. Your phone measures, on the phone alone, whether this keeps your widgets fresher than the wake alone. It stops sending the token if it does not. It sends nothing of that measure.
 </li>
-<li>Turning it off, or removing the last widget, deletes the mark, and the widget token with it, at the next check-in. The rest is kept only while a setting under While MicroSky Is Closed or the morning forecast uses it. The server deletes it all after 30 days without hearing from your phone.
+<li>Turning it off, or removing the last widget, deletes the mark, and the widget token with it, at the next check-in. The rest is kept only while a setting under While MicroSky Is Closed or the morning forecast uses it. The server deletes it all after 60 days without hearing from your phone.
 </li></ul>
 </li>
 <li><strong>If you turn on the morning forecast.</strong>
@@ -301,11 +379,13 @@
 </li>
 <li>It keeps a scrambled fingerprint of what your phone last sent, and which mornings it has sent, so none comes twice.
 </li>
+<li>It keeps whether your phone can show reminders.
+</li>
 <li>As for everything it is asked, it keeps only a scrambled count for a day. It counts the new devices and notification addresses your connection, or the app's day pass, sends. (See "Good to know," below.)
 </li>
 <li>It fetches no weather for this. At that time it sends your phone a notification. Your phone refreshes the place from the same sources the app uses, and writes the notice itself.
 </li>
-<li>Turning it off deletes the time and which mornings it sent, at once. The rest is kept only while the morning forecast or a setting under While MicroSky Is Closed is on. It is deleted when you turn the last of them off, or after 30 days without hearing from your phone.
+<li>Turning it off deletes the time and which mornings it sent, at once. The rest is kept only while the morning forecast or a setting under While MicroSky Is Closed is on. It is deleted when you turn the last of them off, or after 60 days without hearing from your phone.
 </li></ul>
 </li>
 <li><strong>To show it is really MicroSky, while Use MicroSky's Server is on.</strong>
@@ -316,7 +396,7 @@
 </li>
 <li>With a subscription, the key also signs Apple's record of your plan each time your phone sends it. This lets the server tell that the record came from your phone.
 </li>
-<li>The server checks the signature. It counts, in memory for the day, how many records the key signed. That way one phone cannot sign for many.
+<li>The server checks the signature. It counts, in memory for the day, how many records the key signed, and how often it asked for paid day passes. That way one phone cannot sign for many.
 </li>
 <li>The server keeps the key's ID and public key, how many times it has signed, and the day it last did. It never keeps the time.
 </li>
@@ -324,7 +404,7 @@
 </li>
 <li>Your phone and watch also keep a small record about the key, such as when they last tried to use it and how that went. It stays on the device, and some of it can stay there after you delete the app.
 </li>
-<li>The pass never carries the key. It carries a code for the day it was given. The code is the same in each pass one phone gets that day, so they are counted as one. It is counted as a scrambled number kept for a day.
+<li>The day pass never carries the key. It carries a code for the day it was given. The code is the same in each pass one phone gets that day, so they are counted as one. It is counted as a scrambled number kept for a day.
 </li>
 <li>The code is made with a random secret. The server holds the secret only in memory, and drops it when the day ends. After that, no one can tell whose code it was, and no one can link one day's passes to another's. That includes the server.
 </li>
@@ -406,7 +486,7 @@
 </li>
 <li>Tropical storms, the map's layers, the hourly model, tides, air quality and place names are counted the same way.
 </li>
-<li>A phone or watch with a day pass is counted by the tag the pass carries instead. It is counted the same way, and never by the key. Every pass asking from one connection together has at most ten allowances.
+<li>A phone or watch with a day pass is counted by the tag the pass carries instead. It is counted the same way, and never by the key. A read with a paid day pass is counted by that pass's own tag. Every pass asking from one connection together has at most ten allowances.
 </li>
 <li>Problem reports, and asking for a pass, are always counted by the address.
 </li>
@@ -418,13 +498,15 @@
 </li>
 <li>How many keys were made or deleted, passes renewed, subscription records signed, devices asked to attest again, and attestations not accepted.
 </li>
+<li>How many asks for paid day passes were answered, how many passes were given, and why any ask was refused.
+</li>
 <li>Whether unsigned records count, and any change to it.
 </li>
 <li>The requests refused for want of a pass, where nothing else counts them.
 </li>
 <li>How many times the hourly model was asked for, by build family and by the answer: a model, part of one, or the plain forecast. It also counts answers cut short because a model file failed its checks. It names no person, device or place.
 </li>
-<li>How many times MicroSkyCast answered with each status, in one number for the day with no person, device or place. A refusal for want of a plan is counted as no plan sent, or as a plan sent and not accepted. For no plan sent, it also counts why your app had none to send, where it said. The reasons are no record of a plan, no key, no challenge from the server, a key that would not sign, or signing left for later. For a plan not accepted, it also counts why, for example a bad signature, a lapsed plan, or an install that is not a test install. Each reason is one of a few fixed words, with nothing that says who sent the read. A refusal for the day's limit is counted for one caller's limit or for everyone's. A good answer is counted as rain, dry, unknown or unavailable, or as unavailable because the setting is off or because one plan was read on too many devices.
+<li>How many times MicroSkyCast answered with each status, in one number for the day with no person, device or place. A refusal for want of a plan is counted as no plan sent, or as a plan sent and not accepted. For no plan sent, it also counts why your app had none to send, where it said. The reasons are no record of a plan, no key, no challenge from the server, a key that would not sign, or signing left for later. For a plan not accepted, it also counts why, for example a bad signature, a lapsed plan, or an install that is not a test install. Each reason is one of a few fixed words, with nothing that says who sent the read. A refusal for the day's limit is counted for one caller's limit, for everyone's, or for a paid pass's new radar areas. A good answer is counted as rain, dry, unknown or unavailable, or as unavailable because the setting is off or because one plan was read on too many devices.
 </li>
 <li>The History areas refused because every one was in use.
 </li>
@@ -461,16 +543,24 @@
 </li>
 <li>Each one keeps only the latest the other sent. It is kept on the device until the next one replaces it, or you remove the place. Neither sends it anywhere else.
 </li>
-<li>It also sends the notices you chose: rain, severe alerts and freezes, and whether to use the MicroSky server. They stay on the two devices.
+<li>It also sends the notices you chose: rain, severe alerts and freezes, whether reminders are on, and whether to use the MicroSky server. They stay on the two devices.
 </li>
-<li>While your iPhone is out of reach for about half an hour, your watch tells you those notices itself. It also registers with the MicroSky server as a device of its own, if you chose a notice the server watches. It sends its places as the middle of each 1 km square, its own random device ID, its own push token and your language. It does not say which iPhone it belongs to.
+<li>While your iPhone is out of reach for about half an hour, your watch tells you those notices itself. It also registers with the MicroSky server as a device of its own, if you chose a notice the server watches.
+</li>
+<li>It sends its places as the middle of each 1 km square, its own random device ID, its own push token and your language. It says whether it can show reminders. With a subscription, while rain is asked for, it sends Apple's record of your plan. It does not say which iPhone it belongs to.
+</li>
+<li>The server keeps these as it keeps your iPhone's. It watches severe weather alerts for the first 3 places in your list. Your watch checks the others itself.
 </li>
 <li>When your iPhone is near again, your watch tells the server to watch nothing for it. The server forgets it after 30 days of silence, or at once when you turn all notices off or turn Use MicroSky's Server off.
+</li>
+<li>Where reminders are on and alerts are watched for your watch, the server may send it one reminder a day before the 30 days end. The day before that, it may wake your watch quietly.
 </li>
 <li>Your watch counts, on the watch only, how many rain notices came while it thought your iPhone was near. Over a small share, it stops asking the server for rain notices.
 </li></ul>
 </li>
 <li><strong>MET Norway and Environment Canada.</strong> The server cannot reach them directly. It reaches them through Cloudflare. Cloudflare passes on the same square and nothing more. It keeps nothing.
+</li>
+<li><strong>Environment Canada's UV and wind.</strong> MicroSky's server also downloads Environment Canada's UV and wind forecasts for the whole world, through Cloudflare. These downloads name no place and nothing about you.
 </li></ul>
 <h2>What comes next</h2>
 <ol>
