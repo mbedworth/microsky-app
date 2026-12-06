@@ -84,6 +84,8 @@
 </li>
 <li>The server keeps a square's answers. It also keeps the forecasts it sends, with the time zone and language it was asked in. It keeps them until nobody has asked about the square for two hours.
 </li>
+<li>MET Norway's answer can be kept longer than that. The server keeps it so that it does not ask MET Norway again too soon, and so that it has an answer if asking fails. It asks MET Norway about the same square, and the same height where one was sent, no more than once every three hours. Where a request gets no answer, or MET Norway's server reports a fault of its own, it may ask once sooner. The server holds that answer, with the square and any height, in its memory only. Where MET Norway sends no forecast back, it keeps the square and the time it asked, for the same reason. It never writes any of this to its disk. It stays in memory when MicroSky's server program restarts, so that the server does not ask again too soon. A restart of the whole machine forgets it. When the server is short of room for answers, it deletes the oldest answers first, and keeps only the time it asked. While the program runs, it deletes this at the latest about seven hours after it last asked MET Norway about the square. Where MET Norway asked for a longer wait, it deletes this soon after that wait ends.
+</li>
 <li>The server keeps its lookups (which weather grid and stations the square falls in) until nobody has asked about the square for 14 days.
 </li>
 <li>None of these records say who asked. (What the server counts about your connection is under "Good to know.")
@@ -479,6 +481,8 @@
 <li>It counts how many places it looks up to watch, and how many History areas its asks start or keep.
 </li>
 <li>It counts how many devices, notification addresses and reports it sends.
+</li>
+<li>It counts how many requests to MET Norway each address has it send, for each three hours and not each UTC day. It forgets that count within a minute of the three hours ending. It writes down only how many requests it turned away, and names no one.
 </li>
 <li>About ten busy phones' worth of each is allowed. All the addresses on one network that have no day pass share ten times that.
 </li>
