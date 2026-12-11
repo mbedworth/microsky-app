@@ -12,7 +12,7 @@
     <img src="../icon.png" alt="">
     <div>
       <h1>Privacy Policy</h1>
-      <p class="lede">MicroSky, updated 8 December 2026</p>
+      <p class="lede">MicroSky, updated 10 December 2026</p>
     </div>
   </header>
   <nav><a href="../">Support</a><a href="./">Privacy Policy</a></nav>
@@ -32,7 +32,7 @@
 </li>
 <li>It keeps nothing that points straight to you or your phone. The one exception is when a law, a court or a company MicroSky depends on, such as Apple, requires more. Then it keeps only what is required, and says so here.
 </li>
-<li>The companies that carry a request, such as Cloudflare, see your internet address, as they do for any website.
+<li>The companies that carry a request, such as Cloudflare, see your internet address, as they do for any website. Cloudflare also opens each request to pass it on, so it could see what the request holds, such as a place's square.
 </li></ul>
 <h2>What it keeps</h2>
 <p>MicroSky keeps only four kinds of things about you:</p>
@@ -48,9 +48,9 @@
 <p>The sections below say how each part works today. They can change as the app changes. The promises above change only with a new date at the top of this page.</p>
 <h2>Where you are stays on your phone</h2>
 <p>MicroSky divides the map into squares. Each square is about a kilometre across. (That is 0.01° of latitude and longitude.) The middle of each square is a point with two decimal places, such as 43.05, -76.15.</p>
-<p>When the app asks a weather service about a place, it asks about the middle of the square the place is in. It never asks about the place itself. Your phone works out the square and sends only the point at its middle, with two decimal places. Apple counts a location written to fewer than three decimal places as coarse, not precise. Environment Canada's service takes a box, not a point, so for Canada the box is drawn around that same point, and says nothing more than the point does. Your exact position is never sent. Your widgets follow the same rule when they update on their own. They may ask where you are, and fetch the weather, even when MicroSky is closed. A widget keeps where it found you only while My Location is on.</p>
+<p>When the app asks a weather service about a place, it asks about the middle of the square the place is in. It never asks about the place itself. Your phone or watch works out the square and sends only the point at its middle, with two decimal places. Apple counts a location written to fewer than three decimal places as coarse, not precise. Environment Canada's service takes a box, not a point, so for Canada the box is drawn around that same point, and says nothing more than the point does. Your exact position is never sent. Your widgets follow the same rule when they update on their own. They may ask where you are, and fetch the weather, even when MicroSky is closed. A widget keeps where it found you only while My Location is on.</p>
 <p>The middle of a square is always less than 800 metres from anywhere in the square. The forecast models behind MicroSky use grids about 1 to 13 kilometres across. So asking about the middle almost always gives the same forecast you would get at your door.</p>
-<p>Your exact position is still used, on your phone only, where a few hundred metres matter:</p>
+<p>Your exact position is still used, on your phone or watch only, where a few hundred metres matter:</p>
 <ul>
 <li>Which weather stations are nearest, and how far away they are.
 </li>
@@ -82,7 +82,7 @@
 </li>
 <li>The server keeps a square's answers. It also keeps the forecasts it sends, with the time zone and language it was asked in. It keeps them until nobody has asked about the square for two hours.
 </li>
-<li>MET Norway's answer can be kept longer than that. The server keeps it so that it does not ask MET Norway again too soon, and so that it has an answer if asking fails. It asks MET Norway about the same square, and the same height where one was sent, no more than once every three hours. Where a request gets no answer, or MET Norway's server reports a fault of its own, it may ask once sooner. The server holds that answer, with the square and any height, in its memory only. Where MET Norway sends no forecast back, it keeps the square and the time it asked, for the same reason. It never writes any of this to its disk. It stays in memory when MicroSky's server program restarts, so that the server does not ask again too soon. A restart of the whole machine forgets it. When the server is short of room for answers, it deletes the oldest answers first, and keeps only the time it asked. While the program runs, it deletes this at the latest about seven hours after it last asked MET Norway about the square. Where MET Norway asked for a longer wait, it deletes this soon after that wait ends.
+<li>MET Norway's answer can be kept longer than that. The server keeps it so that it does not ask MET Norway again too soon, and so that it has an answer if asking fails. It asks MET Norway about the same square, and the same height where one was sent, no more than once every three hours. Where a request gets no answer, or MET Norway's server reports a fault of its own, it may ask once sooner. The server holds that answer, with the square and any height, in its memory only. Where MET Norway sends no forecast back, it keeps the square and the time it asked, for the same reason. It never writes any of this to its disk. It stays in memory when MicroSky's server program restarts, so that the server does not ask again too soon. A restart of the whole machine forgets it. When the server is short of room for answers, it deletes the oldest answers first. While the program runs, it deletes this at the latest about seven hours after it last asked MET Norway about the square. Where MET Norway asked for a longer wait, it deletes this soon after that wait ends.
 </li>
 <li>The server keeps its lookups (which weather grid and stations the square falls in) until nobody has asked about the square for 14 days.
 </li>
@@ -116,9 +116,7 @@
 <ul>
 <li>Your iPhone asks the MicroSky server about the square. Your watch shows what your iPhone read, and, while it would show the outlook itself, also asks the server about the square, with its own pass and its own key. The request names the square, about a kilometre across, and nothing else about the place. The server answers that it has nothing where its radar does not reach, which is everywhere outside the United States.
 </li>
-<li>The request carries Apple's signed record of your plan, and a signature from your phone's own key, or your watch's own key when your watch asks. The signature comes with the ID of that key. They show that you subscribe. They do not say who you are. When your phone could not sign a read, the next read without a plan says why, once, in one of five fixed words, which names nothing about you.
-</li>
-<li>Where your phone or watch holds a paid day pass for today, the request carries that pass instead. It then carries no record of your plan and no signature. (See "Paid day passes," below.)
+<li>The request carries your paid day pass for today. It carries no record of your plan and no signature. (See "Paid day passes," below.)
 </li>
 <li>The server answers with words and a band: rain falling now, or likely within 15 or 30 minutes, and how hard. It does not send minutes or a time for the rain to start or stop, and the words are shown as sent, never counted down.
 </li>
@@ -155,6 +153,14 @@
 </li></ul>
 </li>
 <li><strong>For a place's name and height.</strong> The middle of the place's square is what is sent. Sometimes Apple cannot name My Location. Sometimes Apple cannot give the time zone of My Location, or of a place saved without one. If Use MicroSky's Server is on, the square alone is then sent to the MicroSky server too. The server answers from a time zone map and a town list it holds. It asks no one else. It keeps nothing about who asked. For its height, your phone, watch or widgets ask the U.S. Geological Survey. If that gives none, or is slow, they ask MET Norway. This happens even when Use MicroSky's Server is off.
+</li>
+<li><strong>For the Contour background, while Contour is your sky.</strong> Your iPhone asks for the heights of the ground in an area about 5 km by 11 km round the middle of a place's square. With a watch, it also asks about the squares of your other places and of where your watch is. In and near the United States it asks the U.S. Geological Survey. Farther off, it reads the European Copernicus heights, which Amazon holds. It reads those too where the Survey has only some heights, or none. Each sees your internet address and what was asked. The Geological Survey also sees what a weather service sees about the app. Amazon sees only the app's name. The MicroSky server is not asked. This happens even when Use MicroSky's Server is off.
+<ul>
+<li>Your iPhone makes the lines and sends them to your watch.
+</li>
+<li>Your iPhone and watch keep a square's lines. Once they have not been shown for seven days, they are deleted the next time MicroSky starts.
+</li>
+</ul>
 </li>
 <li><strong>When you search for a place.</strong> What you type goes to Apple's search, under Apple's own privacy terms. MicroSky gives the search no location of its own. MicroSky cannot tell what else Apple's search uses.
 </li>
@@ -215,7 +221,7 @@
 <li>Which layers you chose stays in MicroSky's settings on your iPhone.
 </li></ul>
 </li>
-<li><strong>For the hourly chance of rain, with Use MicroSky's Server on.</strong> Nothing about you or your places is sent. Your phone asks the MicroSky server for the current model of the chance, which is a few numbers, the same for everyone. It asks about once a day. If that fails, it asks again after an hour. The request says which build family the app is, as one whole number. It carries the day pass, when your phone holds one. It carries no place. Your phone works out for itself what the numbers do to the forecast. The server keeps nothing about who asked, except the day's count by build family and answer (see below).
+<li><strong>For the hourly chance of rain, with the subscription, MicroSky's Own Chance of Precipitation chosen, and Use MicroSky's Server on.</strong> Nothing about you or your places is sent. Your phone, your watch and your widgets each ask the MicroSky server for the current model of the chance, which is a few numbers, the same for everyone. It asks about once a day. If that fails, it asks again after an hour. The request says which build family the app is, as one whole number. It carries the day pass, when the device holds one. It carries no place. Your phone works out for itself what the numbers do to the forecast. The server keeps nothing about who asked, except the day's count by build family and answer (see below).
 </li>
 <li><strong>For alerts in Europe outside Germany, with Use MicroSky's Server on.</strong> The alerts come with the forecast.
 <ul>
@@ -232,9 +238,9 @@
 <ul>
 <li>Your phone sends the place's square and its time zone to the MicroSky server. It sends nothing that identifies you or your phone.
 </li>
-<li>The server never keeps the square. It keeps the block the square is in. A block is 0.1° wide, about 10 km across.
+<li>The server never keeps the square. It keeps the block the square is in. A block is 0.1° wide in each direction. That is about 11 km from north to south, and a little less from east to west.
 </li>
-<li>For each block it keeps the time zone there (from its own map), the day it began keeping the block, and the last day anyone asked about it. It never keeps the time.
+<li>For each block it keeps the time zone there (from its own map), the day it began keeping the block, and the last day anyone asked about it.
 </li>
 <li>Once a day it keeps what the free weather services forecast for the middle of the block.
 </li>
