@@ -48,7 +48,7 @@
 <p>The sections below say how each part works today. They can change as the app changes. The promises above change only with a new date at the top of this page.</p>
 <h2>Where you are stays on your phone</h2>
 <p>MicroSky divides the map into squares. Each square is about a kilometre across. (That is 0.01° of latitude and longitude.) The middle of each square is a point with two decimal places, such as 43.05, -76.15.</p>
-<p>When the app asks a weather service about a place, it asks about the middle of the square the place is in. It never asks about the place itself. Your phone or watch works out the square and sends only the point at its middle, with two decimal places. Apple counts a location written to fewer than three decimal places as coarse, not precise. Environment Canada's service takes a box, not a point, so for Canada the box is drawn around that same point, and says nothing more than the point does. Your exact position is never sent. Your widgets follow the same rule when they update on their own. They may ask where you are, and fetch the weather, even when MicroSky is closed. A widget keeps where it found you only while My Location is on.</p>
+<p>When the app asks a weather service about a place, it asks about the middle of the square the place is in. It never asks about the place itself. Your phone or watch works out the square and sends only the point at its middle, with two decimal places. Apple counts a location written to fewer than three decimal places as coarse, not precise. Environment Canada's service takes a box, not a point, so for Canada the box is drawn around that same point, and says nothing more than the point does. Your exact position is never sent. Your widgets follow the same rule when they update on their own. So does MicroSky when you ask Siri or Shortcuts "Will it rain?". Either may ask where you are, and fetch the weather, even when MicroSky is closed. Where it found you this way is kept only while My Location is on.</p>
 <p>The middle of a square is always less than 800 metres from anywhere in the square. The forecast models behind MicroSky use grids about 1 to 13 kilometres across. So asking about the middle almost always gives the same forecast you would get at your door.</p>
 <p>Your exact position is still used, on your phone or watch only, where a few hundred metres matter:</p>
 <ul>
@@ -252,9 +252,11 @@
 <ul>
 <li>Your phone sends the server up to 20 of your places.
 </li>
-<li>The server watches severe weather alerts for at most 3 of your places that an alert service covers. It takes the place it is asked to watch rain for first, then your places in the order of your list. Your phone checks the others itself, so their alerts can come later.
+<li>The server watches severe weather alerts for at most 3 of your places that an alert service covers. If you have asked it to watch rain for My Location (or, without My Location, the first place in your list), that place comes first. Then come your other places, in the order of your list. Any place you untick for alerts is left out. Your phone checks the remaining places itself, so their alerts can come later.
 </li>
 <li>To find those 3, the server may look up as many as 6 of your places, and it keeps the ones it looked up. It keeps nothing of a later place that asked for nothing else. Your phone keeps, in its own settings, which of those places it has told you about.
+</li>
+<li>For rain, it keeps up to 3 places: My Location (or, without My Location, the first place in your list), and up to 2 more you choose.
 </li>
 <li>For each place you asked it to watch, the server keeps:
 <ul>
@@ -274,7 +276,7 @@
 </li>
 <li>When it last heard from your phone. It also uses this to time reminders (see "Reminders," below).
 </li>
-<li>Which notices it has already sent, so none comes twice.
+<li>Which notices it has already sent, and when each warning ends. Then none comes twice, and a warning that is extended is sent again.
 </li>
 <li>When it last started, updated or first heard of each rain Live Activity on your Lock Screen. This lets it end one it can no longer keep current, once the radar picture it was given is over an hour old. It forgets this when the Live Activity ends.
 </li>
@@ -564,11 +566,15 @@
 </li>
 <li>It also sends the notices you chose: rain, severe alerts and freezes, whether reminders are on, and whether to use the MicroSky server. They stay on the two devices.
 </li>
+<li>If your iPhone has not yet asked you whether to use the MicroSky server, your watch asks you itself. It keeps your answer on the watch until your iPhone sends its own.
+</li>
 <li>While your iPhone is out of reach for about half an hour, your watch tells you those notices itself. It also registers with the MicroSky server as a device of its own, if you chose a notice the server watches.
 </li>
-<li>It sends its places as the middle of each 1 km square, its own random device ID, its own push token and your language. It says whether it can show reminders. With a subscription, while rain is asked for, it sends Apple's record of your plan. It does not say which iPhone it belongs to.
+<li>It sends its places as the middle of each 1 km square, with its time zone, its own random device ID, its own push token and your language and region. It says whether it can show reminders. With a subscription, while rain is asked for, it sends Apple's record of your plan.
 </li>
-<li>The server keeps these as it keeps your iPhone's. It watches severe weather alerts for the first 3 places in your list that an alert service covers. Your watch checks the others itself.
+<li>It gives each place an ID of its own, not the one your iPhone uses. It does not say which iPhone it belongs to. The server could still guess, from the same squares or, with a subscription, the same plan.
+</li>
+<li>The server keeps these as it keeps your iPhone's. It watches severe weather alerts for at most 3 of your places that an alert service covers. It takes the place it is asked to watch rain for first, then your places in the order of your list. It leaves out any place you untick for alerts. Your watch checks the others itself.
 </li>
 <li>When your iPhone is near again, your watch tells the server to watch nothing for it. The server forgets it after 30 days of silence, or at once when you turn all notices off or turn Use MicroSky's Server off.
 </li>
