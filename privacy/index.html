@@ -60,7 +60,7 @@
 </li></ul>
 <h2>What leaves your phone</h2>
 <ul>
-<li><strong>Extra Privacy.</strong> A switch under Use MicroSky's Server. It is off unless you turn it on. With it on, your phone and watch ask the MicroSky server for the weather instead of asking the weather services themselves, so those services do not see your internet address. The MicroSky server and Cloudflare still see it.
+<li><strong>Extra Privacy.</strong> A switch under Use MicroSky's Server. It comes with the subscription. It is off unless you turn it on. If your subscription ends, MicroSky tells you, and Extra Privacy turns off when you tap OK on that message. With it on, your phone and watch ask the MicroSky server for the weather instead of asking the weather services themselves, so those services do not see your internet address. The MicroSky server and Cloudflare still see it.
 <ul>
 <li>The server is then also asked for the radar map you view, and a warning you open on it. It is asked for the storm outlook and the ground heights round your places. What is asked for can hint at where your places are. It keeps no record of who asked.
 </li>
@@ -238,7 +238,7 @@
 <li>MeteoAlarm is never sent anything about you or your places.
 </li></ul>
 </li>
-<li><strong>For air quality, if you turn it on with Use MicroSky's Server.</strong> Your phone sends the middle of the place's square to the MicroSky server. It sends nothing that identifies you or your phone. It also sends the forecast's time zone and language. The server answers from the AirNow figures it already holds. It keeps nothing about the request.
+<li><strong>For air quality, with Use MicroSky's Server, while Air Quality or Friendly Weather is on.</strong> Air Quality is off until you turn it on. Friendly Weather, on iPhone and iPad, is on until you turn it off. It reads the air so that it does not call a bad-air day lovely. So the air quality is asked for even with Air Quality off. Your watch asks for it only for Air Quality. Your phone sends the middle of the place's square to the MicroSky server. It sends nothing that identifies you or your phone. It also sends the forecast's time zone and language. The server answers from the AirNow figures it already holds. It keeps nothing about the request.
 </li>
 <li><strong>For past days, if you turn on History with Use MicroSky's Server, while Past Days shows.</strong>
 <ul>
@@ -285,7 +285,7 @@
 </li>
 <li>When it last heard from your phone. It also uses this to time reminders (see "Reminders," below).
 </li>
-<li>Which notices it has already sent, and when each warning ends. Then none comes twice, and a warning that is extended is sent again.
+<li>Which notices it has already sent, and when each warning ends. Then none comes twice, and a warning that is extended is sent again. It also keeps how severe the last warning was. Then a milder one does not take its place on a phone that is out of reach.
 </li>
 <li>When it last started, updated or first heard of each rain Live Activity on your Lock Screen. This lets it end one it can no longer keep current, once the radar picture it was given is over an hour old. It forgets this when the Live Activity ends.
 </li>
@@ -320,7 +320,7 @@
 </li>
 <li>Where radar cannot see, or the air is near freezing, it says nothing about rain there.
 </li>
-<li>The weather it fetches to watch a place is kept only as any square's answers are (see "For a forecast," above). Nothing about who asked is kept with it. So a watched square's alerts stay while it is watched, and for two hours after. The one other thing it keeps is the one word for each rain Live Activity, described above.
+<li>The weather it fetches to watch a place is kept only as any square's answers are (see "For a forecast," above). Nothing about who asked is kept with it. So a watched square's alerts stay while it is watched, and for two hours after. Canada is different. There the server gets the country's whole list of warnings and finds your squares in it itself. So no square is sent to Environment Canada for that, and the list is not kept. The one other thing it keeps is the one word for each rain Live Activity, described above.
 </li>
 <li>So that one plan cannot be passed around to strangers, the server also counts how many devices each plan has rain watched for at a time. Up to 24 are allowed, so a family can share a plan.
 </li>
@@ -489,8 +489,9 @@
 <p>MicroSky keeps no personal data except what is listed above. Separately, MicroSky's server keeps a table of public weather data to improve its forecasts. It holds what NOAA's and ECMWF's open weather models predicted near about a hundred public airports, what the National Weather Service forecast for those airports, and what those airports reported. To fetch them the server contacts the public data servers of NOAA, ECMWF, the National Weather Service, the Iowa Environmental Mesonet, Google Cloud Storage and Amazon. They see only the server's own address and the name MicroSky gives itself. It holds public forecasts and reports, and nothing about you, your phone or your places. The table has no set end date. The NOAA files the job downloads to fill it are deleted after 1 day.</p>
 <h2>Good to know</h2>
 <ul>
-<li><strong>To delete something, or to ask a question.</strong> Turning a setting off deletes what the server kept for it. For anything else, use <a href="https://mbedworth.github.io/microsky-app/">MicroSky's support page</a>. That page is public, so write nothing private there.
+<li><strong>To delete something, or to ask a question.</strong> Turning a setting off deletes what the server kept for it. For anything else, email developers@aesecore.com. You can also use <a href="https://mbedworth.github.io/microsky-app/">MicroSky's support page</a>. That page is public, so write nothing private there.
 </li>
+<li><strong>Who helps run the server.</strong> MicroSky's server runs on Amazon's computers, and Cloudflare carries requests to it. Their terms say they take steps to protect what passes through, and use it only to run their services or obey the law. Cloudflare may also use facts about web traffic to improve its services.</li>
 <li><strong>Cloudflare.</strong> Requests to the MicroSky server pass through Cloudflare. Cloudflare sees your internet address as part of delivering them, like any website does. Cloudflare also opens each request to pass it on. So it could see what the request holds, such as a place's square.
 <ul>
 <li>If one internet address sends more than 200 requests in 10 seconds, Cloudflare turns the rest away for 10 seconds.
@@ -596,7 +597,7 @@
 <li>Your watch counts, on the watch only, how many rain notices came while it thought your iPhone was near. Over a small share, it stops asking the server for rain notices.
 </li></ul>
 </li>
-<li><strong>MET Norway and Environment Canada.</strong> The server cannot reach them directly. It reaches them through Cloudflare. Cloudflare passes on the same square and nothing more. It keeps nothing.
+<li><strong>MET Norway and Environment Canada.</strong> The server cannot reach them directly. It reaches them through Cloudflare. Cloudflare passes on the same square and nothing more. MicroSky's code there keeps nothing.
 </li>
 <li><strong>Environment Canada's UV and wind.</strong> MicroSky's server also downloads Environment Canada's UV and wind forecasts for the whole world, through Cloudflare. These downloads name no place and nothing about you.
 </li></ul>
