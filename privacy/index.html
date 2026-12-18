@@ -89,7 +89,7 @@
 </li>
 <li>Your phone also asks a national service itself for the square's alerts when the server could not get them.
 </li>
-<li>The server keeps a square's answers. It also keeps the forecasts it sends, with the time zone and language it was asked in. It keeps them until nobody has asked about the square for two hours.
+<li>The server keeps a square's answers. It also keeps the forecasts it sends, with the time zone and language it was asked in. The server may save weather data.
 </li>
 <li>MET Norway's answer can be kept longer than that. The server keeps it so that it does not ask MET Norway again too soon, and so that it has an answer if asking fails. It asks MET Norway about the same square, and the same height where one was sent, no more than once every three hours. Where a request gets no answer, or MET Norway's server reports a fault of its own, it may ask once sooner. The server holds that answer, with the square and any height, in its memory only. Where MET Norway sends no forecast back, it keeps the square and the time it asked, for the same reason. It never writes any of this to its disk. It stays in memory when MicroSky's server program restarts, so that the server does not ask again too soon. A restart of the whole machine forgets it. When the server is short of room for answers, it deletes the oldest answers first. While the program runs, it deletes this at the latest about seven hours after it last asked MET Norway about the square. Where MET Norway asked for a longer wait, it deletes this soon after that wait ends.
 </li>
@@ -244,7 +244,7 @@
 <ul>
 <li>Your phone sends the place's square and its time zone to the MicroSky server. It sends nothing that identifies you or your phone.
 </li>
-<li>The server never keeps the square. It keeps the block the square is in. A block is 0.1° wide in each direction. That is about 11 km from north to south, and a little less from east to west.
+<li>Past Days keeps the block, not the square. A block is 0.1° wide in each direction. That is about 11 km from north to south, and a little less from east to west.
 </li>
 <li>For each block it keeps the time zone there (from its own map), the day it began keeping the block, and the last day anyone asked about it.
 </li>
