@@ -12,7 +12,7 @@
     <img src="../icon.png" alt="">
     <div>
       <h1>Privacy Policy</h1>
-      <p class="lede">MicroSky, updated 13 December 2026</p>
+      <p class="lede">MicroSky, updated 20 December 2026</p>
     </div>
   </header>
   <nav><a href="../">Support</a><a href="./">Privacy Policy</a></nav>
@@ -26,7 +26,7 @@
 </li>
 <li>Your exact location never leaves your phone.
 </li>
-<li>To work, it may keep a few things that do not name you. Examples are a random ID for your phone and the notification token Apple gives your phone. Others are the areas, about a kilometre across, of places you ask it to watch, your language, and counts of how often things are used. The sections below list all of them.
+<li>To work, it may keep a few things that do not name you. Examples are a random ID for your phone and the notification token Apple gives your phone. Others are the areas, about 0.7 by 0.5 miles, of places you ask it to watch, your language, and counts of how often things are used. The sections below list all of them.
 </li>
 <li>It deletes what it keeps for your phone when you turn the setting off, or when it has not heard from your phone for a long time. Some counts that name no one are kept longer. The sections below say how long.
 </li>
@@ -46,9 +46,22 @@
 <li>With a subscription, scrambled counts of the devices your plan is used on, and of the paid day passes given. They are held in memory only. A restart of the server forgets them. (See "What leaves your phone," below.)
 </li></ul>
 <p>The sections below say how each part works today. They can change as the app changes. The promises above change only with a new date at the top of this page.</p>
+<h2>What the labels in the app mean</h2>
+<p>The app's What's Protected page labels each feature:</p>
+<ul>
+<li><strong>On your device:</strong> nothing about you or your place is sent.
+</li>
+<li><strong>Through MicroSky:</strong> the weather service doesn't see you. MicroSky's server, and Cloudflare in front of it, handle the request.
+</li>
+<li><strong>Direct:</strong> the company named sees your internet address and what is asked.
+</li>
+<li><strong>Kept by MicroSky:</strong> MicroSky stores something for this, and says what and for how long.
+</li>
+<li><strong>Yours:</strong> your own weather station or key.
+</li></ul>
 <h2>Where you are stays on your phone</h2>
 <p>MicroSky divides the map into squares. Each square is about a kilometre across. (That is 0.01° of latitude and longitude.) The middle of each square is a point with two decimal places, such as 43.05, -76.15.</p>
-<p>When the app asks a weather service about a place, it asks about the middle of the square the place is in. It never asks about the place itself. Your phone or watch works out the square and sends only the point at its middle, with two decimal places. Apple counts a location written to fewer than three decimal places as coarse, not precise. Environment Canada's service takes a box, not a point, so for Canada the box is drawn around that same point, and says nothing more than the point does. Your exact position is never sent. Your widgets follow the same rule when they update on their own. So does MicroSky when you ask Siri or Shortcuts "Will it rain?". Either may ask where you are, and fetch the weather, even when MicroSky is closed. Where it found you this way is kept only while My Location is on.</p>
+<p>When the app asks a weather service about a place, it asks about the middle of the square the place is in. It never asks about the place itself. Your phone or watch works out the square and sends only the point at its middle, with two decimal places. Apple counts a location written to fewer than three decimal places as coarse, not precise. Environment Canada's service takes a box, not a point, so for Canada the box is drawn around that same point, and says nothing more than the point does. Your exact position is never sent. Your widgets follow the same rule when they update on their own. So does MicroSky when you ask Siri or Shortcuts "What's the weather?" or "Will it rain?". Either may ask where you are, and fetch the weather, even when MicroSky is closed. Where it found you this way is kept only while My Location is on.</p>
 <p>The middle of a square is always less than 800 metres from anywhere in the square. The forecast models behind MicroSky use grids about 1 to 13 kilometres across. So asking about the middle almost always gives the same forecast you would get at your door.</p>
 <p>Your exact position is still used, on your phone or watch only, where a few hundred metres matter:</p>
 <ul>
@@ -254,6 +267,8 @@
 </li>
 <li>Everyone who asks about a block gets the same days.
 </li>
+<li>A block the server keeps shows that someone with History on looked at a place in it.
+</li>
 <li>It keeps 30 days. It deletes a block, and all it kept for the block, 30 days after anyone last asked about it.
 </li></ul>
 </li>
@@ -424,7 +439,7 @@
 </li>
 <li>Your phone and watch also keep a small record about the key, such as when they last tried to use it and how that went. It stays on the device, and some of it can stay there after you delete the app.
 </li>
-<li>A day pass never carries its key. Your device scrambles each pass before the server signs it, and unscrambles it after, so the server never sees the pass it signed. MicroSky's server gives everyone the same keys for each day, so when a pass comes back with a request, the server can't tell which ask it came from.
+<li>A day pass never carries its key. Your device scrambles each pass before the server signs it, and unscrambles it after, so the server never sees the pass it signed. The day keys come with the app, the same for everyone, so when a pass comes back with a request, the server can't tell which ask it came from. The keys don't last forever, so update MicroSky when it asks.
 </li>
 <li>Asking for passes is linked, though: the same key asks each day. With the subscription, Apple's record of your plan has an ID that stays the same while you subscribe.
 </li>
